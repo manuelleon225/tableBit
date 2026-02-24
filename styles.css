@@ -1,0 +1,2096 @@
+:root{
+  /* Palette */
+  --color-primary: #4CAF50;
+  --color-primary-dark: #45a049;
+  --color-muted: #f8f9fa;
+  --text: #222;
+  --muted: #666;
+  --danger: #ff4757;
+
+  /* Layout */
+  --radius-lg: 15px;
+  --radius-md: 8px;
+  --transition: 0.3s ease;
+}
+
+/* reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+/* Accessibility helpers */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* keyboard focus visible */
+a:focus, button:focus, .btn:focus, .form-control:focus, .form-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(76,175,80,0.18);
+}
+
+/* ========== NAVBAR STYLES ========== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9f9fa;
+  padding: 8px 40px;
+  border-bottom: 2px solid #4CAF50;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: 65px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.logo img {
+  height: 55px;
+  width: auto;
+  display: block;
+}
+
+.navbar .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar .nav-links a {
+  color: #222;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s ease;
+  padding: 5px 5px;
+  white-space: nowrap;
+}
+
+.navbar .nav-links a:hover {
+  color: #4CAF50;
+}
+
+.navbar .login {
+  margin-right: 10px;
+}
+
+.navbar .login a {
+  background: #4CAF50;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.navbar .login a:hover {
+  background: #45a049;
+  transform: translateY(-2px);
+}
+
+/* Hamburger menu - oculto por defecto */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #4CAF50;
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+/* Animación del hamburger */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(-45deg) translate(-6px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(45deg) translate(-6px, -6px);
+}
+
+/* Menu móvil */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* ========== HERO PRINCIPAL - VERSIÓN CORREGIDA ========== */
+
+.hero-principal {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+}
+
+.hero-principal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('./images/pattern-overlay.png');
+  opacity: 0.1;
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+}
+
+/*.min-vh-75 {
+  min-height: 75vh;
+}*/
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 25px;
+  color: white !important;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  margin-bottom: 35px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-content {
+  padding: 20px 0;
+  z-index: 10;
+  position: relative;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.hero-buttons .btn {
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.hero-buttons .btn-primary {
+  background: white;
+  color: #4CAF50;
+  border: none;
+}
+
+.hero-buttons .btn-primary:hover {
+  background: #f8f9fa;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.hero-buttons .btn-outline-light {
+  border: 2px solid white;
+  color: white;
+}
+
+.hero-buttons .btn-outline-light:hover {
+  background: white;
+  color: #4CAF50;
+  transform: translateY(-3px);
+}
+
+.hero-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+}
+
+.hero-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 15px !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3) !important;
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Búsqueda Rápida */
+.busqueda-rapida {
+  padding: 60px 0;
+  background: #f8f9fa;
+  margin-top: -50px;
+  position: relative;
+  z-index: 3;
+}
+
+.busqueda-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.busqueda-card h3 {
+  color: #4CAF50;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.form-select-lg, .form-control-lg {
+  padding: 15px 20px;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-select-lg:focus, .form-control-lg:focus {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+  transform: translateY(-2px);
+}
+
+.busqueda-card .btn-primary {
+  background: #4CAF50;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.busqueda-card .btn-primary:hover {
+  background: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+}
+
+/* Restaurantes Destacados Home */
+.destacados-home {
+  padding: 80px 0;
+  background: white;
+}
+
+.destacados-home h2 {
+  color: #4CAF50;
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.restaurant-card-home {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.restaurant-card-home:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.restaurant-card-home .card-img-top {
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.restaurant-card-home:hover .card-img-top {
+  transform: scale(1.1);
+}
+
+.restaurant-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #4CAF50;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.restaurant-card-home .card-body {
+  padding: 20px;
+}
+
+.restaurant-card-home h5 {
+  color: #222;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.restaurant-type {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.restaurant-location {
+  color: #999;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+}
+
+/* Por qué elegir */
+.por-que-elegir {
+  padding: 80px 0;
+  background: #f8f9fa;
+}
+
+.por-que-elegir h2 {
+  color: #4CAF50;
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.feature-card {
+  text-align: center;
+  padding: 30px 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.feature-icon {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.feature-card h4 {
+  color: #4CAF50;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.feature-card p {
+  color: #666;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Categorías Home */
+.categorias-home {
+  padding: 80px 0;
+  background: white;
+}
+
+.categorias-home h2 {
+  color: #4CAF50;
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.categoria-item {
+  text-align: center;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.categoria-item:hover {
+  transform: translateY(-5px);
+}
+
+.categoria-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.categoria-item:hover img {
+  transform: scale(1.1);
+}
+
+.categoria-item h5 {
+  color: #222;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.categoria-item .badge {
+  background: #4CAF50;
+  color: white;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+
+/* Testimonios Home */
+.testimonios-home {
+  padding: 80px 0;
+  background: #f8f9fa;
+}
+
+.testimonios-home h2 {
+  color: #4CAF50;
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.testimonio-home {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+.testimonio-home:hover {
+  transform: translateY(-5px);
+}
+
+.testimonio-home .stars {
+  font-size: 1.2rem;
+  color: #ffc107;
+}
+
+.testimonio-home p {
+  font-style: italic;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.user-info strong {
+  color: #4CAF50;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.user-info small {
+  color: #999;
+}
+
+/* Estadísticas Home */
+.estadisticas-home {
+  padding: 60px 0;
+  background: #4CAF50;
+  color: white;
+}
+
+.stat-home {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.stat-label {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* CTA Final */
+.cta-final {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #222 0%, #333 100%);
+  color: white;
+}
+
+.cta-final h2 {
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.cta-final .lead {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.2rem;
+}
+
+.cta-buttons-final .btn {
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.cta-buttons-final .btn-primary {
+  background: #4CAF50;
+  border: none;
+}
+
+.cta-buttons-final .btn-primary:hover {
+  background: #45a049;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+}
+
+.cta-buttons-final .btn-outline-light {
+  border: 2px solid white;
+  color: white;
+}
+
+.cta-buttons-final .btn-outline-light:hover {
+  background: white;
+  color: #222;
+  transform: translateY(-3px);
+}
+
+/* ========== HOME PAGE STYLES ORIGINALES ========== */
+.carousel {
+  flex: 1;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding: 50px 20px;
+  background: #ffffff;
+}
+
+.feature {
+  text-align: center;
+  font-size: 20px;
+  width: 150px;
+  color: #333;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-8px);
+  color: #4CAF50;
+}
+
+/* ========== CONOCENOS PAGE STYLES ========== */
+
+/* Hero Section Conócenos */
+.hero-conocenos {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.hero-conocenos .hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.hero-conocenos .hero-content p {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Nuestra Historia */
+.nuestra-historia {
+  padding: 80px 0;
+  background: #f8f9fa;
+}
+
+.nuestra-historia h2 {
+  color: #4CAF50;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+}
+
+.nuestra-historia p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* Misión y Visión */
+.mision-vision {
+  padding: 80px 0;
+  background: white;
+}
+
+.mision-card, .vision-card {
+  background: #f8f9fa;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  height: 100%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.mision-card:hover, .vision-card:hover {
+  transform: translateY(-5px);
+}
+
+.mision-card h3, .vision-card h3 {
+  color: #4CAF50;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+.mision-card p, .vision-card p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* Valores */
+.valores {
+  padding: 80px 0;
+  background: #f8f9fa;
+}
+
+.valores h2 {
+  color: #4CAF50;
+  font-size: 2.5rem;
+}
+
+.valor-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  height: 100%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.valor-card:hover {
+  transform: translateY(-10px);
+}
+
+.valor-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.valor-card h4 {
+  color: #4CAF50;
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+}
+
+.valor-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Cómo Funciona */
+.como-funciona {
+  padding: 80px 0;
+  background: white;
+}
+
+.como-funciona h2 {
+  color: #4CAF50;
+  font-size: 2.5rem;
+}
+
+.paso-card {
+  padding: 20px;
+}
+
+.paso-numero {
+  background: #4CAF50;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0 auto 20px auto;
+}
+
+.paso-card h4 {
+  color: #4CAF50;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.paso-card p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Estadísticas */
+.estadisticas {
+  padding: 80px 0;
+  background: #4CAF50;
+  color: white;
+}
+
+.stat-card h3 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.stat-card p {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Testimonios */
+.testimonios {
+  padding: 80px 0;
+  background: #f8f9fa;
+}
+
+.testimonios h2 {
+  color: #4CAF50;
+  font-size: 2.5rem;
+}
+
+.testimonio-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+.testimonio-card:hover {
+  transform: translateY(-5px);
+}
+
+.testimonio-card p {
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.testimonio-autor strong {
+  color: #4CAF50;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.testimonio-autor small {
+  color: #666;
+}
+
+/* Call to Action Conócenos */
+.cta-conocenos {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+}
+
+.cta-conocenos h2 {
+  color: white;
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+}
+
+.cta-conocenos p {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 30px;
+}
+
+.cta-conocenos .btn {
+  background: white;
+  color: #4CAF50;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.cta-conocenos .btn:hover {
+  background: #f8f9fa;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ========== RESTAURANTES PAGE STYLES ========== */
+
+/* Hero Section Restaurantes */
+.hero-restaurantes {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('./images/hero-restaurantes.jpg');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.hero-restaurantes .hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.hero-restaurantes .hero-content p {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Filtros de Búsqueda */
+.filtros-busqueda {
+  padding: 40px 0;
+  background: #f8f9fa;
+}
+
+.filtros-container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-select {
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-select:focus {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+}
+
+#buscarBtn {
+  background: #4CAF50;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+#buscarBtn:hover {
+  background: #45a049;
+  transform: translateY(-2px);
+}
+
+/* Categorías Destacadas */
+.categorias-destacadas {
+  padding: 80px 0;
+  background: white;
+}
+
+.categorias-destacadas h2 {
+  color: #4CAF50;
+  font-size: 2.5rem;
+}
+
+.categoria-card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  height: 250px;
+}
+
+.categoria-card:hover {
+  transform: translateY(-10px);
+}
+
+.categoria-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.categoria-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: white;
+  padding: 30px 20px 20px 20px;
+  text-align: center;
+}
+
+.categoria-overlay h4 {
+  color: white;
+  margin-bottom: 5px;
+  font-size: 1.3rem;
+}
+
+.categoria-overlay p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+}
+
+/* Restaurantes Destacados */
+.restaurantes-destacados {
+  padding: 80px 0;
+  background: #f8f9fa;
+}
+
+.restaurantes-destacados h2 {
+  color: #4CAF50;
+  font-size: 2.5rem;
+}
+
+.restaurante-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  height: 100%;
+}
+
+.restaurante-card:hover {
+  transform: translateY(-5px);
+}
+
+.restaurante-card .card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+.restaurante-card .card-body {
+  padding: 20px;
+}
+
+.restaurante-card .card-title {
+  color: #4CAF50;
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+}
+
+.restaurante-card .card-subtitle {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stars {
+  color: #ffc107;
+  font-size: 1rem;
+}
+
+.rating-number {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.precio-rango {
+  color: #4CAF50;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.ubicacion {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.card-actions .btn {
+  flex: 1;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-primary {
+  border-color: #4CAF50;
+  color: #4CAF50;
+}
+
+.btn-outline-primary:hover {
+  background: #4CAF50;
+  border-color: #4CAF50;
+  color: white;
+}
+
+.btn-primary {
+  background: #4CAF50;
+  border-color: #4CAF50;
+}
+
+.btn-primary:hover {
+  background: #45a049;
+  border-color: #45a049;
+}
+
+/* Promociones Especiales */
+.promociones-especiales {
+  padding: 80px 0;
+  background: white;
+}
+
+.promociones-especiales h2 {
+  color: #4CAF50;
+  font-size: 2.5rem;
+}
+
+.promocion-card {
+  position: relative;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.promocion-card:hover {
+  transform: translateY(-5px);
+}
+
+.promocion-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ff4757;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+.promocion-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.promocion-content {
+  padding: 20px;
+}
+
+.promocion-content h4 {
+  color: #4CAF50;
+  margin-bottom: 10px;
+}
+
+.promocion-content p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.promocion-content small {
+  color: #999;
+  font-style: italic;
+}
+
+/* Nuevos Restaurantes */
+.nuevos-restaurantes {
+  padding: 80px 0;
+  background: #f8f9fa;
+}
+
+.nuevos-restaurantes h2 {
+  color: #4CAF50;
+  font-size: 2.5rem;
+}
+
+.nuevo-restaurante-card {
+  position: relative;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.nuevo-restaurante-card:hover {
+  transform: translateY(-5px);
+}
+
+.nuevo-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #4CAF50;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-weight: bold;
+  font-size: 0.8rem;
+  z-index: 2;
+}
+
+.nuevo-restaurante-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.nuevo-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.nuevo-content h5 {
+  color: #4CAF50;
+  margin-bottom: 8px;
+}
+
+.tipo-cocina {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.nuevo-content .ubicacion {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+/* Call to Action Restaurantes */
+.cta-restaurantes {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+}
+
+.cta-restaurantes h2 {
+  color: white;
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+}
+
+.cta-restaurantes p {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 30px;
+}
+
+.cta-buttons .btn {
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.cta-buttons .btn-primary {
+  background: white;
+  color: #4CAF50;
+  border: 2px solid white;
+}
+
+.cta-buttons .btn-primary:hover {
+  background: #f8f9fa;
+  transform: translateY(-3px);
+}
+
+.cta-buttons .btn-outline-primary {
+  border: 2px solid white;
+  color: white;
+  background: transparent;
+}
+
+.cta-buttons .btn-outline-primary:hover {
+  background: white;
+  color: #4CAF50;
+  transform: translateY(-3px);
+}
+
+/* ========== RESERVA PAGE STYLES ========== */
+
+/* Hero Reserva */
+.hero-reserva {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.hero-content-reserva h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.hero-content-reserva p {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.login-link {
+  color: white;
+  text-decoration: underline;
+  font-weight: 600;
+  transition: opacity 0.3s ease;
+}
+
+.login-link:hover {
+  color: white;
+  opacity: 0.8;
+}
+
+/* Formulario de Reserva */
+.formulario-reserva {
+  padding: 80px 0;
+  background: #f8f9fa;
+}
+
+.reserva-form-container {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.reserva-form {
+  max-width: 100%;
+}
+
+.form-section {
+  margin-bottom: 40px;
+  padding-bottom: 30px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.form-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  color: #4CAF50;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #4CAF50;
+  display: inline-block;
+}
+
+/* Campos del formulario */
+.form-label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.form-control, .form-select {
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+  background-color: #fff;
+}
+
+.form-control:hover, .form-select:hover {
+  border-color: #4CAF50;
+}
+
+/* Input group para fecha */
+.input-group-text {
+  background: #4CAF50;
+  color: white;
+  border: 2px solid #4CAF50;
+  border-left: none;
+}
+
+/* Checkbox de términos */
+.form-check {
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 1px solid #e9ecef;
+}
+
+.form-check-input {
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: 0.25em;
+}
+
+.form-check-input:checked {
+  background-color: #4CAF50;
+  border-color: #4CAF50;
+}
+
+.form-check-label {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #666;
+}
+
+.form-check-label a {
+  color: #4CAF50;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.form-check-label a:hover {
+  text-decoration: underline;
+}
+
+/* Botón de reserva */
+.btn-reservar {
+  background: #4CAF50;
+  border: none;
+  color: white;
+  padding: 15px 50px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+}
+
+.btn-reservar:hover {
+  background: #45a049;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(76, 175, 80, 0.5);
+  color: white;
+}
+
+.btn-reservar:disabled {
+  background: #ccc;
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Información Adicional */
+.info-adicional {
+  padding: 60px 0;
+  background: white;
+}
+
+.info-card {
+  text-align: center;
+  padding: 30px 20px;
+  background: #f8f9fa;
+  border-radius: 15px;
+  height: 100%;
+  transition: all 0.3s ease;
+  border: 1px solid #e9ecef;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  background: white;
+}
+
+.info-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.info-card h4 {
+  color: #4CAF50;
+  font-weight: 600;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.info-card p {
+  color: #666;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* ========== LOGIN PAGE STYLES ========== */
+
+.login-section {
+  background: #f5f5f5;
+  min-height: calc(100vh - 65px - 50px);
+  display: flex;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.min-vh-80 {
+  min-height: 80vh;
+}
+
+.login-container {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  border: 1px solid #e0e0e0;
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-header h1 {
+  color: #333;
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.login-form {
+  width: 100%;
+}
+
+.login-form .form-label {
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.login-form .form-control {
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.login-form .form-control:focus {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+  background-color: #fff;
+}
+
+.login-form .form-control:hover {
+  border-color: #4CAF50;
+}
+
+.login-form .form-control::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+/* Input groups para los botones edit y show password */
+.input-group {
+  position: relative;
+}
+
+.input-group .form-control {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: none;
+}
+
+.edit-btn, .toggle-password {
+  border: 2px solid #e9ecef;
+  border-left: none;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  background: #f8f9fa;
+  color: #4CAF50;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 12px 15px;
+  transition: all 0.3s ease;
+  min-width: 60px;
+}
+
+.edit-btn:hover, .toggle-password:hover {
+  background: #4CAF50;
+  color: white;
+  border-color: #4CAF50;
+}
+
+.input-group:focus-within .edit-btn,
+.input-group:focus-within .toggle-password {
+  border-color: #4CAF50;
+}
+
+.eye-icon {
+  font-size: 1.1rem;
+}
+
+/* Forgot password link */
+.forgot-password {
+  text-align: left;
+}
+
+.forgot-link {
+  color: #4CAF50;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+  color: #45a049;
+  text-decoration: underline;
+}
+
+/* Login button */
+.btn-login {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.btn-login:hover {
+  background: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(76, 175, 80, 0.4);
+  color: white;
+}
+
+.btn-login:disabled {
+  background: #ccc;
+  transform: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  cursor: not-allowed;
+}
+
+/* Login footer */
+.login-footer {
+  text-align: center;
+  border-top: 1px solid #e9ecef;
+  padding-top: 20px;
+}
+
+.login-footer p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.register-link {
+  color: #4CAF50;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.register-link:hover {
+  color: #45a049;
+  text-decoration: underline;
+}
+
+/* ========== FOOTER STYLES ========== */
+footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 8px;
+  font-size: 12px;
+  margin-top: auto;
+  line-height: 1.2;
+}
+
+footer p, footer a, footer span {
+  margin: 0;
+  padding: 0;
+}
+
+footer a {
+  color: #4CAF50;
+  text-decoration: none;
+  margin: 0 5px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ========== RESPONSIVE STYLES ========== */
+@media (max-width: 768px) {
+  /* Navbar hamburger activado */
+  .navbar {
+    padding: 8px 20px;
+    position: relative;
+  }
+
+  .hamburger {
+    display: flex;
+    order: 3;
+  }
+
+  .nav-menu {
+    position: fixed;
+    left: -100%;
+    top: 65px;
+    flex-direction: column;
+    background-color: #f9f9fa;
+    width: 100%;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+    border-top: 2px solid #4CAF50;
+    padding: 20px 0;
+    z-index: 999;
+  }
+
+  .nav-menu.active {
+    left: 0;
+  }
+
+  .navbar .nav-links {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  .navbar .nav-links li {
+    margin: 10px 0;
+    width: 100%;
+  }
+
+  .navbar .nav-links a {
+    padding: 15px 20px;
+    display: block;
+    width: 100%;
+    font-size: 16px;
+    border-radius: 0;
+    background: none;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  .navbar .nav-links a:hover {
+    background: rgba(76, 175, 80, 0.1);
+  }
+
+  .navbar .login {
+    margin: 15px 0 0 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .navbar .login a {
+    padding: 12px 30px;
+    display: inline-block;
+    margin: 0 auto;
+  }
+
+  /* ========== HERO RESPONSIVE CORREGIDO ========== */
+  .hero-principal {
+    padding: 80px 0 60px 0;
+    text-align: center;
+   /* min-height: auto;*/
+    display: block;
+  }
+
+  .hero-overlay {
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+
+  .min-vh-75 {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-content {
+    padding: 30px 0;
+    display: block;
+    position: relative;
+    z-index: 10;
+  }
+
+  .hero-title {
+    font-size: 2.5rem !important;
+    margin-bottom: 20px;
+    color: white !important;
+    line-height: 1.3;
+    padding: 0 15px;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    padding: 0 20px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9) !important;
+    display: block;
+  }
+  
+  .hero-buttons {
+    padding: 0 20px;
+    flex-direction: column;
+    display: flex !important;
+    gap: 15px;
+  }
+  
+  .hero-buttons .btn {
+    display: block !important;
+    width: 100%;
+    margin-bottom: 0;
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    margin-right: 0 !important;
+  }
+
+  /* Asegurar que los botones sean visibles */
+  .hero-buttons .btn-primary {
+    background: white !important;
+    color: #4CAF50 !important;
+  }
+
+  .hero-buttons .btn-outline-light {
+    background: transparent !important;
+    color: white !important;
+    border: 2px solid white !important;
+  }
+
+  .hero-image {
+    margin-top: 40px;
+    min-height: 250px;
+    padding: 0 20px;
+    display: flex;
+  }
+
+  .hero-image img {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Búsqueda rápida responsive */
+  .busqueda-rapida {
+    margin-top: -30px;
+    padding: 50px 0;
+  }
+
+  .busqueda-card {
+    padding: 25px 20px;
+    margin: 0 15px;
+    border-radius: 15px;
+  }
+
+  .busqueda-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+  }
+  
+  .busqueda-card .btn {
+    margin-top: 15px;
+    padding: 12px;
+  }
+  
+  /* Secciones responsive */
+  .destacados-home h2,
+  .por-que-elegir h2,
+  .categorias-home h2,
+  .testimonios-home h2 {
+    font-size: 2rem;
+    padding: 0 20px;
+  }
+
+  .restaurant-card-home,
+  .feature-card {
+    margin-bottom: 30px;
+  }
+  
+  /* CTA buttons responsive */
+  .cta-buttons-final .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 15px 25px;
+  }
+
+  /* Páginas internas responsive */
+  .hero-conocenos .hero-content h1,
+  .hero-restaurantes .hero-content h1,
+  .hero-reserva h1 {
+    font-size: 2.5rem !important;
+    padding: 0 20px;
+  }
+
+  .hero-conocenos .hero-content p,
+  .hero-restaurantes .hero-content p,
+  .hero-reserva p {
+    font-size: 1.1rem;
+    padding: 0 20px;
+  }
+  
+  /* Otras secciones */
+  .valores h2,
+  .testimonios h2,
+  .categorias-destacadas h2,
+  .restaurantes-destacados h2 {
+    font-size: 2rem;
+    padding: 0 20px;
+  }
+  
+  .cta-conocenos h2,
+  .cta-restaurantes h2 {
+    font-size: 2rem;
+    padding: 0 20px;
+  }
+  
+  .card-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .cta-buttons .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  /* Formularios responsive */
+  .hero-reserva {
+    padding: 50px 0;
+  }
+
+  .reserva-form-container {
+    padding: 25px 20px;
+    margin: 0 15px;
+    border-radius: 15px;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+  }
+
+  .form-control, .form-select {
+    padding: 12px 15px;
+    font-size: 1rem;
+  }
+
+  .btn-reservar {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    width: 100%;
+  }
+
+  .form-check {
+    padding: 20px;
+  }
+
+  .form-check-label {
+    font-size: 0.9rem;
+  }
+
+  /* Info cards */
+  .info-card {
+    margin-bottom: 25px;
+    padding: 25px 20px;
+  }
+
+  .info-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+
+  .info-card h4 {
+    font-size: 1.1rem;
+  }
+
+  .info-card p {
+    font-size: 0.9rem;
+  }
+
+  /* Login responsive */
+  .login-section {
+    padding: 30px 0;
+  }
+  
+  .login-container {
+    margin: 0 20px;
+    padding: 30px 25px;
+    border-radius: 15px;
+  }
+  
+  .login-header h1 {
+    font-size: 2rem;
+  }
+
+  /* Stats responsive */
+  .stat-number {
+    font-size: 2.5rem;
+  }
+
+  .stat-label {
+    font-size: 1rem;
+  }
+
+  /* Container margins */
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* Para pantallas muy pequeñas (320px - 480px) */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 8px 15px;
+  }
+
+  .logo img {
+    height: 45px;
+  }
+
+  .hero-principal {
+    padding: 70px 0 50px 0;
+  }
+
+  .hero-title {
+    font-size: 2rem !important;
+    padding: 0 10px;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    padding: 0 15px;
+  }
+
+  .hero-buttons {
+    padding: 0 15px;
+  }
+
+  .hero-buttons .btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+
+  .hero-image {
+    padding: 0 15px;
+  }
+
+  .busqueda-card,
+  .reserva-form-container,
+  .login-container {
+    margin: 0 10px;
+  }
+
+  .destacados-home h2,
+  .por-que-elegir h2,
+  .categorias-home h2,
+  .testimonios-home h2,
+  .valores h2,
+  .testimonios h2,
+  .categorias-destacadas h2,
+  .restaurantes-destacados h2 {
+    font-size: 1.7rem;
+  }
+
+  .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
